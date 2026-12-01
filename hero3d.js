@@ -29,8 +29,8 @@ html.h3light header{color:#161616!important}
 .h3-links a{color:#2A2A2A;text-decoration:none;font-size:14px;font-weight:500}
 .h3-links a:hover{color:#E63E21}
 .h3-word{position:absolute;left:0;right:0;text-align:center;margin:0;font-weight:900;line-height:.78;z-index:1;white-space:nowrap}
-.h3-luxury{top:11.5%;font-size:15.4vw;color:#E63E21;letter-spacing:-.015em}
-.h3-carwash{top:54.5%;font-size:14.4vw;color:#C6C6C6;letter-spacing:-.005em}
+.h3-luxury{top:11.5%;font-size:15.4vw;color:#E63B1E!important;-webkit-text-fill-color:#E63B1E;letter-spacing:-.015em}
+.h3-carwash{top:54.5%;font-size:14.4vw;letter-spacing:-.005em;background:linear-gradient(180deg,#83838A 0%,#AEAE B4 55%,#C9C9CE 100%);background:linear-gradient(180deg,#83838A 0%,#AEAEB4 55%,#C9C9CE 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 .h3-word .wi{display:inline-block;opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .hero3d.in .h3-luxury .wi{opacity:1;transform:none;transition-delay:.05s}
 .hero3d.in .h3-carwash .wi{opacity:1;transform:none;transition-delay:.22s}
