@@ -21,7 +21,8 @@ html.h3light header{color:#161616!important}
 .rl-name span{color:#E63E21}
 .rl-pct{color:#F2F1ED;font-size:52px;font-weight:900;line-height:1}
 .rl-sub{color:rgba(242,241,237,.55);font-size:10px;letter-spacing:.32em;text-indent:.32em}
-.hero3d{position:absolute;inset:0;z-index:6;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 57%,#DEDEDE 100%);font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);color:#161616}
+section.hero3d-on{position:relative!important}
+.hero3d{position:absolute;inset:0;z-index:60;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 57%,#DEDEDE 100%);font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);color:#161616}
 .h3-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:24px 42px;opacity:0;transform:translateY(-12px);transition:opacity .8s ease,transform .8s ease}
 .hero3d.in .h3-nav{opacity:1;transform:none}
 .h3-logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:.03em;color:#161616;text-decoration:none}
@@ -116,6 +117,16 @@ const TRACK_PATH = 'M120,150 C120,70 240,44 340,66 C440,88 520,52 548,116 C576,1
 const GEAR = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1C1C" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>`;
 const LOGO_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#E63E21" stroke-width="2.1"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4M5.2 5.2l2.4 2.4M16.4 16.4l2.4 2.4M18.8 5.2l-2.4 2.4M7.6 16.4l-2.4 2.4"/></svg>`;
 
+
+function gateCovering() {
+  const g = document.querySelector('.bvdQTf');
+  if (!g) return false;
+  const r = g.getBoundingClientRect();
+  if (r.width === 0 || r.height === 0) return false;
+  const top = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+  return !!(top && g.contains(top));
+}
+
 function build(section) {
   if (section.querySelector('.hero3d')) return;
   section.classList.add('hero3d-on');
@@ -192,8 +203,7 @@ function build(section) {
   /* Start the 3D only after the intro gate is gone, so the site's own
      intro film keeps the main thread and reveals at full speed. */
   const watch = setInterval(() => {
-    const gated = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText));
-    if (!gated) { clearInterval(watch); el.classList.add('in'); init3D(el); }
+    if (!gateCovering()) { clearInterval(watch); el.classList.add('in'); init3D(el); }
   }, 400);
   setTimeout(() => clearInterval(watch), 60000);
 }
@@ -257,7 +267,7 @@ async function init3D(el) {
     const cache = new Map();
     const group = new THREE.Group(); scene.add(group);
     let current = null, idx = 0, visible = true, gated = true, anim = null, autoTimer = null;
-    setInterval(() => { gated = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText)); }, 400);
+    setInterval(() => { gated = gateCovering(); }, 400);
 
     async function load(i) {
       if (!cache.has(i)) cache.set(i, (async () => {
@@ -358,4 +368,4 @@ const timer = setInterval(() => {
     if (s) build(s);
   }
 }, 300);
-setTimeout(() => clearInterval(timer), 30000);
+setTimeout(() => clearInterval(timer), 90000);
