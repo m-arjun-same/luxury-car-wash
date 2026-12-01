@@ -1,8 +1,8 @@
 {
 	"id": "/",
-	"name": "Clean n Easy Luxury Detail Shop",
-	"short_name": "Clean n Easy",
-	"description": "Luxury car wash and detailing in Rosharon, TX. Cars $35 / Trucks $50 full service.",
+	"name": "Forge Automotive",
+	"short_name": "Forge",
+	"description": "A luxury automotive atelier for bespoke styling, performance and craftsmanship.",
 	"start_url": "/mirror-forgeautomotive/",
 	"scope": "/mirror-forgeautomotive/",
 	"display": "standalone",
