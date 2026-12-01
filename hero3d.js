@@ -76,21 +76,9 @@ section.hero3d-on{position:relative!important}
 }
 `;
 
-/* TEMP DEBUG BADGE - remove after diagnosis */
-window.__h3 = function (msg) {
-  let b = document.getElementById('h3dbg');
-  if (!b) {
-    b = document.createElement('div');
-    b.id = 'h3dbg';
-    b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;background:#000;color:#0f0;font:11px monospace;padding:6px 8px;max-width:60vw;white-space:pre-wrap';
-    document.body && document.body.appendChild(b);
-  }
-  b.textContent += msg + ' | ';
-};
-window.__h3('boot');
 const styleEl = document.createElement('style');
 styleEl.textContent = CSS;
-document.head.appendChild(styleEl); window.__h3('style ok');
+document.head.appendChild(styleEl); 
 
 /* ---------- Racetrack loading screen ---------- */
 const TRACK_PATH = 'M120,150 C120,70 240,44 340,66 C440,88 520,52 548,116 C576,180 500,252 380,246 C260,240 120,238 120,150 Z';
@@ -141,8 +129,8 @@ function gateCovering() {
 }
 
 function build(section) {
-  window.__h3('build called');
-  if (section.querySelector('.hero3d')) { window.__h3('already there'); return; }
+  
+  if (section.querySelector('.hero3d')) return;
   section.classList.add('hero3d-on');
   const el = document.createElement('div');
   el.className = 'hero3d';
@@ -218,7 +206,7 @@ function build(section) {
   /* Start the 3D only after the intro gate is gone, so the site's own
      intro film keeps the main thread and reveals at full speed. */
   const watch = setInterval(() => {
-    if (!gateCovering()) { clearInterval(watch); window.__h3('in fired'); el.classList.add('in'); init3D(el); }
+    if (!gateCovering()) { clearInterval(watch); el.classList.add('in'); init3D(el); }
   }, 400);
   setTimeout(() => clearInterval(watch), 60000);
 }
@@ -332,7 +320,7 @@ async function init3D(el) {
         loadEl.style.display = 'none';
         slideIn();
         scheduleAuto();
-      } catch (e) { window.__h3('3D err ' + e.message); loadEl.textContent = '3D UNAVAILABLE'; }
+      } catch (e) { loadEl.textContent = '3D UNAVAILABLE'; }
     }
     function next() {
       if (anim) return;
@@ -371,7 +359,7 @@ async function init3D(el) {
 
     show(0);
     CARS.forEach((c, i) => { if (i) setTimeout(() => load(i), 2500 * i); });  /* warm cache, staggered */
-  } catch (e) { window.__h3('3D err ' + e.message); loadEl.textContent = '3D UNAVAILABLE'; }
+  } catch (e) { loadEl.textContent = '3D UNAVAILABLE'; }
 }
 
 /* Wait for the app to hydrate (gate buttons live), then take over the hero. */
