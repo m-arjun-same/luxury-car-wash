@@ -4,3 +4,7 @@ svg.logo g.text{display:none}
 ::selection{background:#BF032F;color:#fff}
 
 section.hero3d-on>*:not(.hero3d){visibility:hidden!important}
+
+section.gal-on>*:not(.gal){visibility:hidden!important}
+
+section.man-on>*:not(.man){visibility:hidden!important}

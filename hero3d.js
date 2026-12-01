@@ -1,99 +1,206 @@
-/* Clean n Easy hero: BREEZY-style composition — giant LUXURY / CAR WASH
-   type with a real 3D car in the middle and a car switcher.
-   Injected over the mirrored hero section; original hero content is
-   hidden by the .hero3d-on CSS rule. Ponytail: one file, no build. */
+/* Clean n Easy hero — EXACT BREEZY reference: white ground, giant
+   LUXURY (red-orange) / CAR WASH (light grey), black 3D car top-view
+   sliding in from the right and stopping centre, price band below.
+   No buttons: cars auto-switch. Plus a racetrack loading screen and
+   removal of the intro strip section. Ponytail: one file, no build. */
 const BASE = '/mirror-forgeautomotive/';
 const CARS = [
-  { name: 'FERRARI F40',          tag: 'PAINT CORRECTION — MIRROR FINISH', model: BASE + 'assets/cars/ferrari-f40.glb' },
-  { name: 'MCLAREN SENNA',        tag: 'CERAMIC COATING — DEEP GLOSS',     model: BASE + 'assets/cars/mclaren-senna.glb' },
-  { name: 'LAMBORGHINI GALLARDO', tag: 'FULL DETAIL — INSIDE & OUT',       model: BASE + 'assets/cars/lamborghini-gallardo-lp560.glb' },
-  { name: 'NISSAN GT-R R35',      tag: 'HAND WASH & DETAIL — BY HAND',     model: BASE + 'assets/cars/nissan-skyline-gtr-r35.glb' }
+  { model: BASE + 'assets/cars/lamborghini-gallardo-lp560.glb' },
+  { model: BASE + 'assets/cars/ferrari-f40.glb' },
+  { model: BASE + 'assets/cars/mclaren-senna.glb' },
+  { model: BASE + 'assets/cars/nissan-skyline-gtr-r35.glb' }
 ];
 
 const CSS = `
-.hero3d{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,#101018 0%,#01000C 58%);font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);padding:84px 20px 26px;box-sizing:border-box}
-.h3-glow{position:absolute;left:50%;top:47%;width:min(820px,96vw);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(0,2,204,.5),rgba(0,2,204,0) 70%);pointer-events:none}
-.h3-luxury{margin:0;line-height:.86;font-weight:900;letter-spacing:-.015em;font-size:min(clamp(64px,15.5vw,216px),19vh);color:#BF032F;text-align:center;z-index:1}
-.h3-carwash{margin:0;line-height:.9;font-weight:900;letter-spacing:.005em;font-size:min(clamp(52px,13vw,182px),16.5vh);text-align:center;z-index:1;background:linear-gradient(180deg,#565D6B,#23262E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.h3-stage{position:relative;width:min(700px,94vw);height:clamp(215px,37vh,400px);margin:clamp(-46px,-4.5vw,-18px) 0;z-index:2}
-.h3-stage canvas{width:100%;height:100%;display:block;pointer-events:auto;touch-action:pan-y;cursor:grab}
-.h3-stage canvas:active{cursor:grabbing}
-.h3-side{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;letter-spacing:.14em;line-height:1.75;color:#F2F1ED;opacity:.85;z-index:3;max-width:130px}
-.h3-side b{display:block;width:26px;height:1px;background:#BF032F;margin-bottom:9px}
-.h3-side.left{left:-118px;text-align:left}
-.h3-side.right{right:-118px;text-align:left}
-.h3-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,241,237,.4);background:rgba(1,0,12,.35);color:#F2F1ED;font-size:21px;line-height:1;cursor:pointer;pointer-events:auto;z-index:4;display:flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s}
-.h3-arrow:hover{border-color:#BF032F;background:rgba(191,3,47,.25)}
-.h3-arrow.prev{left:4px}.h3-arrow.next{right:4px}
-.h3-switch{margin-top:clamp(8px,1.6vh,18px);text-align:center;z-index:3}
-.h3-name{font-size:clamp(15px,2vw,20px);letter-spacing:.3em;font-weight:700;color:#F2F1ED}
-.h3-tag{margin-top:5px;font-size:10px;letter-spacing:.24em;color:#BF032F;font-weight:700}
-.h3-dots{margin-top:11px;display:flex;gap:9px;justify-content:center}
-.h3-dots button{width:26px;height:3px;border:0;padding:0;background:rgba(242,241,237,.28);cursor:pointer;pointer-events:auto}
-.h3-dots button.on{background:#BF032F}
-.h3-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10px;letter-spacing:.3em;color:#F2F1ED;opacity:.7;z-index:3}
-.h3-strip{margin-top:clamp(12px,2.4vh,26px);width:min(1060px,94vw);border-top:1px solid rgba(242,241,237,.16);padding-top:14px;display:flex;justify-content:space-between;gap:18px;z-index:3}
-.h3-price{font-size:11px;letter-spacing:.12em;line-height:1.8;color:rgba(242,241,237,.75)}
-.h3-price b{color:#F2F1ED;font-size:13px;letter-spacing:.14em}
-.h3-price .amt{color:#BF032F;font-weight:900;font-size:24px;letter-spacing:0;margin:0 7px;vertical-align:-4px}
-.h3-price.right{text-align:right}
-@media (max-width:900px){.h3-side{display:none}}
-@media (max-width:560px){.hero3d{padding-top:70px}.h3-strip{flex-direction:column;gap:6px}.h3-price.right{text-align:left}.h3-stage{height:clamp(190px,30vh,300px)}}
+section[class*="sc-2b039258-0"]{display:none!important}
+html.h3light header{color:#161616!important}
+#raceload{position:fixed;inset:0;z-index:2000;background:#08080D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);transition:opacity .7s ease}
+#raceload.done{opacity:0;pointer-events:none}
+.rl-track{width:min(620px,88vw);height:auto}
+.rl-name{color:#F2F1ED;font-weight:900;letter-spacing:.34em;font-size:15px;text-indent:.34em}
+.rl-name span{color:#E63E21}
+.rl-pct{color:#F2F1ED;font-size:52px;font-weight:900;line-height:1}
+.rl-sub{color:rgba(242,241,237,.55);font-size:10px;letter-spacing:.32em;text-indent:.32em}
+.hero3d{position:absolute;inset:0;z-index:6;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 57%,#DEDEDE 100%);font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);color:#161616}
+.h3-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:24px 42px;opacity:0;transform:translateY(-12px);transition:opacity .8s ease,transform .8s ease}
+.hero3d.in .h3-nav{opacity:1;transform:none}
+.h3-logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:.03em;color:#161616;text-decoration:none}
+.h3-links{display:flex;gap:36px}
+.h3-links a{color:#2A2A2A;text-decoration:none;font-size:14px;font-weight:500}
+.h3-links a:hover{color:#E63E21}
+.h3-word{position:absolute;left:0;right:0;text-align:center;margin:0;font-weight:900;line-height:.78;z-index:1;white-space:nowrap}
+.h3-luxury{top:11.5%;font-size:15.4vw;color:#E63E21;letter-spacing:-.015em}
+.h3-carwash{top:54.5%;font-size:14.4vw;color:#C6C6C6;letter-spacing:-.005em}
+.h3-word .wi{display:inline-block;opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero3d.in .h3-luxury .wi{opacity:1;transform:none;transition-delay:.05s}
+.hero3d.in .h3-carwash .wi{opacity:1;transform:none;transition-delay:.22s}
+.h3-stage{position:absolute;left:0;right:0;top:20.5%;height:47.5%;z-index:2}
+.h3-stage canvas{width:100%;height:100%;display:block}
+.h3-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10px;letter-spacing:.3em;color:#8A8A8A;z-index:3}
+.h3-side{position:absolute;top:47%;z-index:3;font-size:13px;line-height:1.55;color:#1C1C1C;font-weight:500;opacity:0;transition:opacity .8s ease .45s}
+.hero3d.in .h3-side{opacity:1}
+.h3-side.left{left:6.2%}
+.h3-side.right{right:6.2%;display:flex;gap:10px;align-items:flex-start}
+.h3-side .dash{display:inline-block;width:30px;height:2px;background:#1C1C1C;vertical-align:middle;margin-right:10px;position:relative;top:-3px}
+.h3-side b{font-weight:800}
+.h3-band{position:absolute;left:0;right:0;bottom:54px;z-index:3;display:flex;background:linear-gradient(180deg,#EFEFEF,#DBDBDB);border-top:1px solid #C6C6C6;transform:translateY(106%);transition:transform .9s cubic-bezier(.2,.7,.2,1) .3s}
+.hero3d.in .h3-band{transform:none}
+.h3-cell{flex:1;display:flex;align-items:center;gap:20px;padding:15px 42px;min-width:0}
+.h3-cell.right{border-left:1px solid #C4C4C4}
+.h3-lab{font-size:14px;font-weight:800;line-height:1.15;color:#161616}
+.h3-amt{font-size:44px;font-weight:800;color:#E63E21;line-height:1}
+.h3-feat{font-size:12.5px;line-height:1.5;color:#5A5A5A;font-weight:500;white-space:nowrap}
+.h3-next{position:absolute;left:0;right:0;bottom:0;height:54px;z-index:3;background:#FFFFFF;display:flex;align-items:center;padding:0 42px;font-size:29px;font-weight:800;color:#141414;opacity:0;transition:opacity .8s ease .55s}
+.hero3d.in .h3-next{opacity:1}
+.h3-next span{color:#E63E21}
+@media (max-width:760px){
+.h3-nav{padding:16px 18px}
+.h3-logo{font-size:14.5px}
+.h3-links{gap:15px}
+.h3-links a{font-size:11.5px}
+.h3-links a:nth-child(2){display:none}
+.h3-luxury{top:13.5%;font-size:16.8vw}
+.h3-carwash{top:46.5%;font-size:15.4vw}
+.h3-stage{top:23%;height:39%}
+.h3-side{top:40.5%;font-size:9px;line-height:1.5}
+.h3-side.left{left:4.5%}
+.h3-side.right{right:4.5%}
+.h3-side .dash{width:15px;margin-right:6px}
+.h3-band{bottom:40px}
+.h3-cell{gap:9px;padding:10px 12px}
+.h3-lab{font-size:9.5px}
+.h3-amt{font-size:25px}
+.h3-feat{font-size:8.5px;white-space:normal;line-height:1.45}
+.h3-next{height:40px;padding:0 18px;font-size:16.5px}
+}
 `;
+const styleEl = document.createElement('style');
+styleEl.textContent = CSS;
+document.head.appendChild(styleEl);
+
+/* ---------- Racetrack loading screen ---------- */
+const TRACK_PATH = 'M120,150 C120,70 240,44 340,66 C440,88 520,52 548,116 C576,180 500,252 380,246 C260,240 120,238 120,150 Z';
+(function racetrackLoader() {
+  const loader = document.createElement('div');
+  loader.id = 'raceload';
+  loader.innerHTML = `
+    <svg class="rl-track" viewBox="0 0 640 300" fill="none" aria-hidden="true">
+      <path d="${TRACK_PATH}" stroke="rgba(0,2,204,.4)" stroke-width="42"/>
+      <path d="${TRACK_PATH}" stroke="#1C1C26" stroke-width="32"/>
+      <path d="${TRACK_PATH}" stroke="#F2F1ED" stroke-width="2" stroke-dasharray="1 14" opacity=".55"/>
+      <circle r="8" fill="#BF032F" stroke="#FFFFFF" stroke-width="2.5">
+        <animateMotion dur="3.4s" repeatCount="indefinite" path="${TRACK_PATH}"/>
+      </circle>
+    </svg>
+    <div class="rl-name">CLEAN <span>N</span> EASY</div>
+    <div class="rl-pct" id="rlpct">0%</div>
+    <div class="rl-sub">LOADING</div>`;
+  document.body.appendChild(loader);
+  const pctEl = loader.querySelector('#rlpct');
+  let pct = 0;
+  const timer = setInterval(() => {
+    const ready = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText));
+    pct = Math.min(pct + (ready ? 9 : Math.random() * 2.2), ready ? 100 : 92);
+    pctEl.textContent = Math.floor(pct) + '%';
+    if (pct >= 100) finish();
+  }, 110);
+  function finish() {
+    clearInterval(timer);
+    loader.classList.add('done');
+    setTimeout(() => loader.remove(), 800);
+  }
+  setTimeout(() => { if (document.body.contains(loader)) finish(); }, 15000);
+})();
+
+/* ---------- Hero overlay ---------- */
+const GEAR = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1C1C" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>`;
+const LOGO_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#E63E21" stroke-width="2.1"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4M5.2 5.2l2.4 2.4M16.4 16.4l2.4 2.4M18.8 5.2l-2.4 2.4M7.6 16.4l-2.4 2.4"/></svg>`;
 
 function build(section) {
   if (section.querySelector('.hero3d')) return;
-  const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   section.classList.add('hero3d-on');
   const el = document.createElement('div');
   el.className = 'hero3d';
   el.innerHTML = `
-    <div class="h3-glow"></div>
-    <h2 class="h3-luxury">LUXURY</h2>
+    <nav class="h3-nav">
+      <a class="h3-logo" href="#" data-act="top">${LOGO_ICON}CLEAN N EASY</a>
+      <div class="h3-links">
+        <a href="#" data-act="top">Home</a>
+        <a href="#" data-act="services">Services</a>
+        <a href="https://instagram.com/cleaneasy00" target="_blank" rel="noopener">Work</a>
+        <a href="https://wa.me/17133024558" target="_blank" rel="noopener">Contact</a>
+      </div>
+    </nav>
+    <h2 class="h3-word h3-luxury"><span class="wi">LUXURY</span></h2>
     <div class="h3-stage">
-      <div class="h3-side left"><b></b>PROTECT<br>YOUR VEHICLE FROM<br>DAILY RISK.</div>
       <canvas id="h3canvas"></canvas>
       <div class="h3-load" id="h3load">LOADING 3D</div>
-      <div class="h3-side right"><b></b>HAND WASH &amp;<br>CERAMIC<br>COATING</div>
-      <button class="h3-arrow prev" id="h3prev" aria-label="Previous car">&#8249;</button>
-      <button class="h3-arrow next" id="h3next" aria-label="Next car">&#8250;</button>
     </div>
-    <h2 class="h3-carwash">CAR WASH</h2>
-    <div class="h3-switch">
-      <div class="h3-name" id="h3name"></div>
-      <div class="h3-tag" id="h3tag"></div>
-      <div class="h3-dots" id="h3dots"></div>
+    <h2 class="h3-word h3-carwash"><span class="wi">CAR WASH</span></h2>
+    <div class="h3-side left"><span class="dash"></span><b>PROTECT</b><br>YOUR VEHICLE FROM<br>DAILY RISK.</div>
+    <div class="h3-side right">${GEAR}<div><b>HAND WASH</b><br>&amp; DETAILING</div></div>
+    <div class="h3-band">
+      <div class="h3-cell">
+        <div class="h3-lab">BASIC<br>WASH</div>
+        <div class="h3-amt">$35</div>
+        <div class="h3-feat">- FOAMING&nbsp; - CLEAN WASH<br>- DRY VACUUM&nbsp; - SPRAY WAX</div>
+      </div>
+      <div class="h3-cell right">
+        <div class="h3-lab">ELITE<br>WASH</div>
+        <div class="h3-amt">$50</div>
+        <div class="h3-feat">- FOAMING&nbsp; - CLEAN WASH<br>- DRY VACUUM&nbsp; - SPRAY WAX</div>
+      </div>
     </div>
-    <div class="h3-strip">
-      <div class="h3-price"><b>FULL SERVICE — CARS</b><span class="amt">$35</span>FOAM WASH · VACUUM · HAND DRY</div>
-      <div class="h3-price right"><b>TRUCKS</b><span class="amt">$50</span>FREE SPRAY WAX WITH FLYER</div>
-    </div>`;
+    <div class="h3-next">OUR BEST <span>&nbsp;CAR WASH&nbsp;</span> SERVICE</div>`;
   section.appendChild(el);
-  wire(el);
+
+  el.querySelectorAll('[data-act]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.dataset.act === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (a.dataset.act === 'services') {
+      const s = [...document.querySelectorAll('section')].find(x => /Hand Wash & Detail/.test(x.textContent) && /Service/.test(x.textContent));
+      if (s) s.scrollIntoView({ behavior: 'smooth' });
+    }
+  }));
+
+  /* Header: dark only while the light hero is up and no gate/menu covers it. */
+  let heroVis = false;
+  new IntersectionObserver(en => { heroVis = en[0].intersectionRatio > .35; }, { threshold: [.35] }).observe(section);
+  setInterval(() => {
+    const gate = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText));
+    let menu = false;
+    if (!gate) menu = [...document.body.children].some(d => {
+      if (d.id === 'raceload' || /SCRIPT|STYLE/.test(d.tagName)) return false;
+      const s = getComputedStyle(d), r = d.getBoundingClientRect();
+      return s.position === 'fixed' && r.width > innerWidth * .9 && r.height > innerHeight * .9 &&
+        s.display !== 'none' && s.visibility !== 'hidden' && d.querySelectorAll('a').length >= 3 && !d.querySelector('h1');
+    });
+    document.documentElement.classList.toggle('h3light', heroVis && !gate && !menu);
+  }, 700);
+
+  /* Scroll parallax: words drift apart, car sinks a touch. */
+  let par = 0;
+  addEventListener('scroll', () => {
+    const r = section.getBoundingClientRect();
+    par = Math.min(Math.max(-r.top / innerHeight, 0), 1);
+    el.querySelector('.h3-luxury').style.transform = `translateY(${-42 * par}px)`;
+    el.querySelector('.h3-carwash').style.transform = `translateY(${30 * par}px)`;
+    el.querySelector('.h3-stage').style.transform = `translateY(${16 * par}px)`;
+  }, { passive: true });
+  el._par = () => par;
+
   /* Start the 3D only after the intro gate is gone, so the site's own
      intro film keeps the main thread and reveals at full speed. */
   const watch = setInterval(() => {
     const gated = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText));
-    if (!gated) { clearInterval(watch); init3D(el); }
+    if (!gated) { clearInterval(watch); el.classList.add('in'); init3D(el); }
   }, 400);
   setTimeout(() => clearInterval(watch), 60000);
 }
 
-let idx = 0, switchTo = null;
-function paint(el) {
-  el.querySelector('#h3name').textContent = CARS[idx].name;
-  el.querySelector('#h3tag').textContent = CARS[idx].tag;
-  el.querySelectorAll('#h3dots button').forEach((d, j) => d.classList.toggle('on', j === idx));
-}
-function go(el, i) { idx = (i + CARS.length) % CARS.length; paint(el); if (switchTo) switchTo(idx); }
-
-function wire(el) {
-  const dots = el.querySelector('#h3dots');
-  CARS.forEach((c, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', c.name); b.addEventListener('click', () => go(el, i)); dots.appendChild(b); });
-  el.querySelector('#h3prev').addEventListener('click', () => go(el, idx - 1));
-  el.querySelector('#h3next').addEventListener('click', () => go(el, idx + 1));
-  paint(el);
-}
+/* ---------- 3D stage ---------- */
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeIn = t => t * t * t;
 
 async function init3D(el) {
   const canvas = el.querySelector('#h3canvas');
@@ -108,11 +215,10 @@ async function init3D(el) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = 1.12;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    /* Real studio HDRI = proper car-paint reflections; RoomEnvironment is the fallback. */
     try {
       const hdr = await new RGBELoader().loadAsync(BASE + 'assets/studio.hdr');
       scene.environment = pmrem.fromEquirectangular(hdr).texture;
@@ -122,40 +228,41 @@ async function init3D(el) {
     }
 
     const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
-    camera.position.set(0, 6.6, 3.4);           /* steep top view, like the reference */
+    camera.position.set(0, 8.4, 0.9);           /* pure top view, like the reference */
     camera.lookAt(0, 0, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, .8));
-    const key = new THREE.DirectionalLight(0xffffff, 3.0); key.position.set(5, 9, 4); scene.add(key);
-    const top = new THREE.DirectionalLight(0xffffff, 1.6); top.position.set(0, 10, 1); scene.add(top);
-    const rim = new THREE.DirectionalLight(0xbfd0ff, 1.4); rim.position.set(-6, 5, -5); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, .9));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(5, 9, 4); scene.add(key);
+    const top = new THREE.DirectionalLight(0xffffff, 1.2); top.position.set(0, 10, 1); scene.add(top);
+    const rim = new THREE.DirectionalLight(0xbfd0ff, 1.0); rim.position.set(-6, 5, -5); scene.add(rim);
+
+    /* Soft contact shadow, carried inside each car group so it slides with the car. */
+    const shC = document.createElement('canvas'); shC.width = shC.height = 256;
+    const shX = shC.getContext('2d');
+    const grad = shX.createRadialGradient(128, 128, 10, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(10,10,14,0.5)'); grad.addColorStop(0.55, 'rgba(10,10,14,0.26)'); grad.addColorStop(1, 'rgba(10,10,14,0)');
+    shX.fillStyle = grad; shX.fillRect(0, 0, 256, 256);
+    const shadowTex = new THREE.CanvasTexture(shC);
+    function makeShadow() {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(8.0, 4.3),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+      );
+      m.rotation.x = -Math.PI / 2; m.position.y = 0.004;
+      return m;
+    }
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     const cache = new Map();
     const group = new THREE.Group(); scene.add(group);
-    let current = null, targetRot = -.5, dragging = false, lastX = 0, vel = 0, sweep = 0, visible = true, gated = true;
-    /* The intro gate's exit film needs the main thread — render only after it is gone. */
+    let current = null, idx = 0, visible = true, gated = true, anim = null, autoTimer = null;
     setInterval(() => { gated = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText)); }, 400);
-
-    /* Soft contact shadow so the car sits on the stage, not floats. */
-    const shC = document.createElement('canvas'); shC.width = shC.height = 256;
-    const shX = shC.getContext('2d');
-    const grad = shX.createRadialGradient(128, 128, 10, 128, 128, 128);
-    grad.addColorStop(0, 'rgba(0,0,0,0.62)'); grad.addColorStop(0.55, 'rgba(0,0,0,0.32)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
-    shX.fillStyle = grad; shX.fillRect(0, 0, 256, 256);
-    const shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(6.4, 6.4),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false })
-    );
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002;
-    scene.add(shadow);
 
     async function load(i) {
       if (!cache.has(i)) cache.set(i, (async () => {
         const gltf = await loader.loadAsync(CARS[i].model);
         const obj = gltf.scene;
-        /* Paint polish: glossy clearcoat, sane roughness, full env reflections. */
         obj.traverse(o => {
           if (!o.isMesh) return;
           (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
@@ -166,60 +273,74 @@ async function init3D(el) {
               if (m.roughness > 0.32) m.roughness = 0.32;
               m.needsUpdate = true;
             }
-          });
-        });
-        /* Per-car colour truth: F40 back to deep Rosso Corsa (HDRI was washing
-           it orange), Gallardo deeper Arancio, GT-R pearl white tamed. */
-        obj.traverse(o => {
-          if (!o.isMesh) return;
-          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
-            if (!m) return;
-            if (i === 0 && m.name === 'material') { m.color.setRGB(0.5, 0.012, 0.014); m.envMapIntensity = 1.0; }
-            if (i === 2 && m.name.indexOf('gallardo_paint') === 0) { m.color.setRGB(0.9, 0.1, 0.005); m.envMapIntensity = 1.1; }
+            /* Per-car colour truth. Hero car (Gallardo) goes glossy black
+               like the reference; F40 back to deep Rosso Corsa; GT-R tamed. */
+            if (i === 0 && m.name.indexOf('gallardo_paint') === 0) {
+              m.color.setRGB(0.010, 0.010, 0.013);
+              if ('clearcoat' in m) { m.clearcoat = 1; m.clearcoatRoughness = 0.06; m.roughness = Math.min(m.roughness, 0.3); }
+              m.envMapIntensity = 1.25; m.needsUpdate = true;
+            }
+            if (i === 1 && m.name === 'material') { m.color.setRGB(0.5, 0.012, 0.014); m.envMapIntensity = 1.0; }
             if (i === 3) m.envMapIntensity = 0.8;
           });
         });
         const box = new THREE.Box3().setFromObject(obj);
         const size = box.getSize(new THREE.Vector3());
-        const scale = 4.9 / Math.max(size.x, size.z);
+        const scale = 6.3 / Math.max(size.x, size.z);
         obj.scale.setScalar(scale);
         const c = box.getCenter(new THREE.Vector3());
         obj.position.set(-c.x * scale, -box.min.y * scale, -c.z * scale);
-        return obj;
+        const wrap = new THREE.Group();
+        wrap.add(obj); wrap.add(makeShadow());
+        wrap.rotation.y = -Math.PI / 2;         /* nose points left, as in the reference */
+        return wrap;
       })());
       return cache.get(i);
     }
+
+    function slideIn() { group.position.x = 7.6; anim = { from: 7.6, to: 0, t: 0, dur: 1.2, ease: easeOut, done: null }; }
     async function show(i) {
       try {
-        const obj = await load(i);
+        const wrap = await load(i);
         if (current) group.remove(current);
-        current = obj; group.add(obj);
+        current = wrap; group.add(wrap);
         loadEl.style.display = 'none';
-        sweep = 2.6;                            /* spin-in sweep on switch */
+        slideIn();
+        scheduleAuto();
       } catch (e) { loadEl.textContent = '3D UNAVAILABLE'; }
     }
-    switchTo = show;
+    function next() {
+      if (anim) return;
+      const n = (idx + 1) % CARS.length;
+      anim = { from: group.position.x, to: -7.6, t: 0, dur: .5, ease: easeIn, done: () => { idx = n; show(n); } };
+    }
+    function scheduleAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => { if (visible && !document.hidden) next(); }, 6000);
+    }
 
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
       renderer.setSize(r.width, r.height, false);
       camera.aspect = r.width / r.height;
       camera.updateProjectionMatrix();
+      const fit = camera.aspect >= 1.8 ? 1 : camera.aspect >= 1.2 ? .82 : .68;
+      group.scale.setScalar(fit);
     }
     resize(); addEventListener('resize', resize);
     new IntersectionObserver(en => { visible = en[0].isIntersecting; }, { threshold: .02 }).observe(el);
 
-    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', e => { if (!dragging) return; vel = (e.clientX - lastX) * .005; lastX = e.clientX; targetRot += vel; });
-    addEventListener('pointerup', () => { dragging = false; });
-
+    const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
       if (!visible || gated) return;
-      if (!dragging) {
-        if (sweep > .01) { targetRot += sweep * .09; sweep *= .92; }
-        else { targetRot += .0032; if (Math.abs(vel) > .0004) { targetRot += vel; vel *= .94; } }
+      const dt = Math.min(clock.getDelta(), .05);
+      if (anim) {
+        anim.t += dt;
+        const k = Math.min(anim.t / anim.dur, 1);
+        group.position.x = anim.from + (anim.to - anim.from) * anim.ease(k);
+        if (k >= 1) { const d = anim.done; anim = null; if (d) d(); }
       }
-      group.rotation.y += (targetRot - group.rotation.y) * .12;
+      group.position.y = -0.3 * (el._par ? el._par() : 0);
       renderer.render(scene, camera);
     });
 
