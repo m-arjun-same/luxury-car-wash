@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+	<defs>
+		<filter id="soften" x="-20%" y="-20%" width="140%" height="140%">
+			<feGaussianBlur stdDeviation="34" />
+		</filter>
+		<!-- fades from the tips (right) outward to the left -->
+		<linearGradient id="plume" x1="1" y1="0" x2="0" y2="0">
+			<stop offset="0" stop-color="#f00" stop-opacity="0.9" />
+			<stop offset="0.4" stop-color="#f00" stop-opacity="0.5" />
+			<stop offset="1" stop-color="#f00" stop-opacity="0.3" />
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="#000" />
+	<g filter="url(#soften)">
+		<!-- tip openings: full strength -->
+		<ellipse cx="940" cy="592" rx="100" ry="150" fill="#f00" />
+		<ellipse cx="1144" cy="594" rx="112" ry="162" fill="#f00" />
+		<!-- exhaust streaming out to the left, widening as it goes. Runs past the left
+		     edge so it still carries strength across the heading, not a fade at the frame. -->
+		<path d="M 1000 440 C 800 380, 500 300, -60 260 L -60 820 C 500 820, 800 790, 1000 760 Z" fill="url(#plume)" />
+	</g>
+</svg>
