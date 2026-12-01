@@ -102,16 +102,24 @@ async function init3D(el) {
     const THREE = await import('three');
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
     const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.28;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+    /* Real studio HDRI = proper car-paint reflections; RoomEnvironment is the fallback. */
+    try {
+      const hdr = await new RGBELoader().loadAsync(BASE + 'assets/studio.hdr');
+      scene.environment = pmrem.fromEquirectangular(hdr).texture;
+      hdr.dispose();
+    } catch (e) {
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+    }
 
     const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
     camera.position.set(0, 6.6, 3.4);           /* steep top view, like the reference */
@@ -130,10 +138,47 @@ async function init3D(el) {
     /* The intro gate's exit film needs the main thread — render only after it is gone. */
     setInterval(() => { gated = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText)); }, 400);
 
+    /* Soft contact shadow so the car sits on the stage, not floats. */
+    const shC = document.createElement('canvas'); shC.width = shC.height = 256;
+    const shX = shC.getContext('2d');
+    const grad = shX.createRadialGradient(128, 128, 10, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(0,0,0,0.62)'); grad.addColorStop(0.55, 'rgba(0,0,0,0.32)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    shX.fillStyle = grad; shX.fillRect(0, 0, 256, 256);
+    const shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.4, 6.4),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false })
+    );
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002;
+    scene.add(shadow);
+
     async function load(i) {
       if (!cache.has(i)) cache.set(i, (async () => {
         const gltf = await loader.loadAsync(CARS[i].model);
         const obj = gltf.scene;
+        /* Paint polish: glossy clearcoat, sane roughness, full env reflections. */
+        obj.traverse(o => {
+          if (!o.isMesh) return;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+            if (!m) return;
+            m.envMapIntensity = 1.15;
+            if ('clearcoat' in m && m.clearcoat > 0) {
+              m.clearcoatRoughness = 0.06;
+              if (m.roughness > 0.32) m.roughness = 0.32;
+              m.needsUpdate = true;
+            }
+          });
+        });
+        /* Per-car colour truth: F40 back to deep Rosso Corsa (HDRI was washing
+           it orange), Gallardo deeper Arancio, GT-R pearl white tamed. */
+        obj.traverse(o => {
+          if (!o.isMesh) return;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+            if (!m) return;
+            if (i === 0 && m.name === 'material') { m.color.setRGB(0.5, 0.012, 0.014); m.envMapIntensity = 1.0; }
+            if (i === 2 && m.name.indexOf('gallardo_paint') === 0) { m.color.setRGB(0.9, 0.1, 0.005); m.envMapIntensity = 1.1; }
+            if (i === 3) m.envMapIntensity = 0.8;
+          });
+        });
         const box = new THREE.Box3().setFromObject(obj);
         const size = box.getSize(new THREE.Vector3());
         const scale = 4.9 / Math.max(size.x, size.z);
