@@ -178,6 +178,7 @@ function build(section) {
     </div>
     <div class="h3-next">OUR BEST <span>&nbsp;CAR WASH&nbsp;</span> SERVICE</div>`;
   section.appendChild(el);
+  new MutationObserver(() => { if (!section.contains(el)) section.appendChild(el); }).observe(section, { childList: true });
 
   el.querySelectorAll('[data-act]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
@@ -374,12 +375,9 @@ async function init3D(el) {
 }
 
 /* Wait for the app to hydrate (gate buttons live), then take over the hero. */
-const timer = setInterval(() => {
+setInterval(() => {
   const h1 = document.querySelector('h1');
-  if (h1) { window.__h3('h1: ' + h1.textContent.slice(0, 30));
-    clearInterval(timer);
-    let s = h1; while (s && s.tagName !== 'SECTION') s = s.parentElement;
-    if (s) build(s);
-  }
-}, 300);
-setTimeout(() => clearInterval(timer), 90000);
+  if (!h1) return;
+  let s = h1; while (s && s.tagName !== 'SECTION') s = s.parentElement;
+  if (s && !s.querySelector('.hero3d')) build(s);
+}, 1000);
