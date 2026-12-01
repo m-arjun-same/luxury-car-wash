@@ -351,9 +351,8 @@ async function init3D(el) {
 
 /* Wait for the app to hydrate (gate buttons live), then take over the hero. */
 const timer = setInterval(() => {
-  const h1 = [...document.querySelectorAll('h1')].find(e => /Drive Clean/i.test(e.textContent));
-  const gate = [...document.querySelectorAll('button')].some(b => /ENTER/i.test(b.innerText));
-  if (h1 && gate) {
+  const h1 = document.querySelector('h1');
+  if (h1) {
     clearInterval(timer);
     let s = h1; while (s && s.tagName !== 'SECTION') s = s.parentElement;
     if (s) build(s);
