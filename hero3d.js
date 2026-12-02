@@ -312,11 +312,49 @@ async function init3D(el) {
     }
 
     function slideIn() { group.position.x = 7.6; anim = { from: 7.6, to: 0, t: 0, dur: 1.2, ease: easeOut, done: null }; }
+
+    /* Click-the-car door action: only the Gallardo ships with separate
+       hinged door groups (gallardo_door_L/R); the other models' doors are
+       fused into the body mesh. Wrap each door in a pivot at its front
+       (nose-side) edge so it swings like a real hinge. */
+    function buildDoors(wrap) {
+      if (wrap.userData.doors) return;
+      const found = [];
+      wrap.traverse(o => { if (/^gallardo_door_[LR]$/.test(o.name)) found.push(o); });
+      if (!found.length) return;
+      group.updateMatrixWorld(true);
+      const carC = new THREE.Box3().setFromObject(wrap).getCenter(new THREE.Vector3());
+      wrap.userData.doors = found.map(door => {
+        const db = new THREE.Box3().setFromObject(door);
+        const dc = db.getCenter(new THREE.Vector3());
+        const pivot = new THREE.Group();
+        pivot.position.copy(wrap.worldToLocal(new THREE.Vector3(db.min.x, dc.y, dc.z)));
+        wrap.add(pivot);
+        wrap.updateMatrixWorld(true);
+        pivot.attach(door);
+        return { pivot, side: Math.sign(dc.z - carC.z) || 1 };
+      });
+      wrap.userData.doorsOpen = false;
+    }
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+    let downAt = null;
+    canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+    canvas.addEventListener('pointerup', e => {
+      if (!downAt) return;
+      const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null;
+      if (moved > 6 || !current || !current.userData.doors) return;
+      const r = canvas.getBoundingClientRect();
+      ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ptr, camera);
+      if (ray.intersectObject(current, true).length) current.userData.doorsOpen = !current.userData.doorsOpen;
+    });
+
     async function show(i) {
       try {
         const wrap = await load(i);
         if (current) group.remove(current);
         current = wrap; group.add(wrap);
+        buildDoors(wrap);
         loadEl.style.display = 'none';
         slideIn();
         scheduleAuto();
@@ -352,6 +390,13 @@ async function init3D(el) {
         const k = Math.min(anim.t / anim.dur, 1);
         group.position.x = anim.from + (anim.to - anim.from) * anim.ease(k);
         if (k >= 1) { const d = anim.done; anim = null; if (d) d(); }
+      }
+      if (current && current.userData.doors) {
+        const goal0 = current.userData.doorsOpen ? 1 : 0;
+        current.userData.doors.forEach(d => {
+          const goal = -d.side * 0.95 * goal0;
+          d.pivot.rotation.y += (goal - d.pivot.rotation.y) * Math.min(1, dt * 7);
+        });
       }
       group.position.y = -0.3 * (el._par ? el._par() : 0);
       renderer.render(scene, camera);
