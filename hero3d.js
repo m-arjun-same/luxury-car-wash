@@ -3,7 +3,7 @@
    sliding in from the right and stopping centre, price band below.
    No buttons: cars auto-switch. Plus a racetrack loading screen and
    removal of the intro strip section. Ponytail: one file, no build. */
-const BASE = '/mirror-forgeautomotive/';
+const BASE = '/luxury-car-wash/';
 const CARS = [
   { model: BASE + 'assets/cars/lamborghini-gallardo-lp560.glb' },
   { model: BASE + 'assets/cars/ferrari-f40.glb' },
