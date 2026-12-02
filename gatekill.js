@@ -23,5 +23,5 @@
     if (b) { b.click(); } else { unlock(); }
     if (!document.querySelector('.bvdQTf')) { clearInterval(iv); unlock(); }
   }, 400);
-  setTimeout(function () { clearInterval(iv); unlock(); }, 15000);
+  setTimeout(function () { clearInterval(iv); unlock(); }, 40000);
 })();
